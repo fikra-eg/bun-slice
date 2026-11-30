@@ -382,6 +382,20 @@
     .related-card h3{font-size:12px;color:var(--brown);margin:0 0 5px}
     .related-card p{font-size:9px;color:#76584f;margin:0 0 8px;min-height:32px;line-height:1.8}
     .related-card strong{font:900 14px 'Manrope',sans-serif;color:var(--red);direction:ltr;display:block;text-align:right}
+
+    .drink-upsell{margin-top:38px;padding:26px;background:#fff;border:1px solid #ecd9d1;border-radius:24px;box-shadow:0 12px 32px rgba(92,38,30,.07)}
+    .drink-upsell[hidden]{display:none!important}
+    .drink-upsell-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .drink-upsell-head h2{font-size:clamp(21px,3vw,29px);line-height:1.35;color:var(--brown);margin:8px 0 0;font-weight:900}
+    .drink-upsell-head p{font-size:11px;color:#76584f;margin:0}
+    .drink-suggestions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .drink-suggestion{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;background:#fff8f2;border:1px solid #f0dfd7;border-radius:15px}
+    .drink-suggestion img{width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:11px;background:#f0dfd7}
+    .drink-suggestion-info{min-width:0;flex:1}
+    .drink-suggestion-info h3{font-size:11px;line-height:1.5;color:var(--brown);margin:0 0 5px}
+    .drink-suggestion-info strong{font:900 13px 'Manrope',sans-serif;color:var(--red);direction:ltr;display:block}
+    .drink-suggestion .drink-add{border:0;border-radius:999px;background:var(--brown);color:#fff;padding:8px 11px;font-size:10px;font-weight:900;white-space:nowrap;transition:.2s}
+    .drink-suggestion .drink-add:hover{background:var(--red);transform:translateY(-1px)}
     .product-card{cursor:pointer}
     .product-card:focus-visible,.related-card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
     .product-open-hint{display:flex;align-items:center;gap:5px;color:#76584f;font-size:9px;font-weight:800;margin-top:11px}
@@ -398,6 +412,13 @@
       .detail-actions{grid-template-columns:96px 1fr;gap:9px}
       .detail-add,.detail-qty{height:48px}
       .related-section{padding-top:44px}
+      .drink-upsell{margin-top:25px;padding:16px;border-radius:18px}
+      .drink-upsell-head{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:14px}
+      .drink-suggestions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .drink-suggestion{gap:8px;padding:8px;flex-wrap:wrap}
+      .drink-suggestion img{width:54px;height:54px;flex-basis:54px}
+      .drink-suggestion-info h3{font-size:10px}
+      .drink-suggestion .drink-add{width:100%;padding:7px}
       .related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
       .related-card-body{padding:10px}
     }
@@ -539,6 +560,13 @@
           <div class="breadcrumbs"><a href="#home" data-home-link>الرئيسية</a> / <a href="#menu" data-home-link>المنيو</a> / <span id="productBreadcrumb">تفاصيل المنتج</span></div>
         </div>
         <div id="detailLayout" class="detail-layout"></div>
+        <section class="drink-upsell" id="drinkSuggestions" hidden aria-label="اقتراحات المشروبات">
+          <div class="drink-upsell-head">
+            <div><span class="eyebrow">ADD A DRINK</span><h2>كمّل طلبك 🥤</h2></div>
+            <p>اختار مشروبك المفضل مع الوجبة.</p>
+          </div>
+          <div class="drink-suggestions-grid" id="drinkSuggestionsGrid"></div>
+        </section>
         <section class="related-section">
           <div class="section-head"><div><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>ممكن يعجبك كمان</h2></div><p>اكتشف اختيارات أخرى من المنيو.</p></div>
           <div class="related-grid" id="relatedGrid"></div>
@@ -689,6 +717,21 @@
         </article>`).join("");
     }
 
+    function renderDrinkSuggestions(product){
+      const section=$("#drinkSuggestions");
+      const grid=$("#drinkSuggestionsGrid");
+      const shouldShow=product.category==="burgers"||product.category==="pizzas";
+      section.hidden=!shouldShow;
+      if(!shouldShow)return;
+      const drinks=PRODUCTS.filter(item=>item.category==="drinks");
+      grid.innerHTML=drinks.map(drink=>`
+        <article class="drink-suggestion">
+          <img src="${drink.image}" alt="${drink.name}" loading="lazy" onerror="this.onerror=null;this.style.opacity='.15'">
+          <div class="drink-suggestion-info"><h3>${drink.name}</h3><strong>${money(drink.price)}</strong></div>
+          <button class="drink-add" type="button" data-add="${drink.id}" aria-label="أضف ${drink.name} للسلة">+ أضف</button>
+        </article>`).join("");
+    }
+
     function showProduct(id,{push=true}={}){
       const product=productById(id);
       if(!product)return;
@@ -719,6 +762,7 @@
           <div class="detail-service"><span>✓ طلب مباشر</span><span>✓ توصيل أو استلام</span><span>✓ الدفع نقدًا عند الاستلام</span></div>
         </div>`;
       renderRelatedProducts(product);
+      renderDrinkSuggestions(product);
       document.title=`${product.name} | BUN & SLICE`;
       window.scrollTo({top:0,behavior:"smooth"});
     }
