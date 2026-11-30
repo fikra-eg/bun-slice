@@ -73,11 +73,8 @@
     .hero-note .dot{width:7px;height:7px;border-radius:50%;background:#6ec28b;box-shadow:0 0 0 5px rgba(110,194,139,.1)}
     .hero-media{position:relative;min-height:490px;border-radius:32px;overflow:hidden;background:#2b211b;box-shadow:var(--shadow);isolation:isolate}
     .hero-media img{width:100%;height:100%;min-height:490px;object-fit:cover;object-position:50% 60%;filter:saturate(.92);transform:scale(1.01)}
-    .hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,13,12,.5),transparent 45%),linear-gradient(90deg,rgba(23,21,19,.15),transparent 30%);pointer-events:none}
-    .hero-stamp{position:absolute;bottom:24px;right:24px;z-index:2;background:rgba(23,21,19,.82);border:1px solid rgba(245,241,232,.22);backdrop-filter:blur(10px);padding:13px 18px;border-radius:16px}
-    .hero-stamp strong{display:block;font:900 19px 'Manrope',sans-serif;color:var(--gold);direction:ltr;text-align:right}
-    .hero-stamp span{font-size:10px;color:#ddd4c8}
-    .hero-index{position:absolute;left:22px;top:22px;z-index:2;font:800 10px 'Manrope',sans-serif;letter-spacing:2px;color:#f7eade;writing-mode:vertical-rl}
+    .hero-media:after{display:none}
+    .hero-stamp,.hero-index{display:none!important}
 
     /* Categories */
     .categories{background:#1d1a17;border-block:1px solid var(--line);padding:26px 0}
@@ -129,15 +126,15 @@
     /* Promo */
     .promo-wrap{padding:76px 0}
     .promo{min-height:300px;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:#24201c;border:1px solid rgba(233,188,97,.28);box-shadow:var(--shadow)}
-    .promo-media{display:grid;grid-template-columns:1fr 1fr;min-height:300px;overflow:hidden;position:relative}
-    .promo-media img{width:100%;height:100%;object-fit:cover;min-height:300px;filter:saturate(.9)}
-    .promo-media img:first-child{object-position:50% 58%}
-    .promo-media img:last-child{object-position:center}
+    .promo-media{display:block;min-height:320px;overflow:hidden;position:relative;background:#2b211b}
+    .promo-media img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center;filter:saturate(.98)}
     .promo-copy{padding:45px 50px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;background:radial-gradient(circle at 100% 0,rgba(217,75,54,.16),transparent 45%)}
     .promo-copy:before{content:"B&S";position:absolute;left:22px;bottom:-46px;font:900 118px 'Manrope',sans-serif;color:rgba(245,241,232,.035);direction:ltr}
     .promo-copy h2{font-size:clamp(28px,4vw,42px);line-height:1.25;margin:13px 0 10px;font-weight:900;position:relative}
     .promo-copy h2 span{color:var(--gold)}
-    .promo-copy p{font-size:12px;color:#c2b8aa;margin:0 0 22px;max-width:390px;position:relative}
+    .promo-copy p{font-size:13px;color:#eee2d6;margin:0 0 22px;max-width:390px;position:relative;line-height:2}
+    .promo-copy .eyebrow{color:#ffd98c}
+    .promo-price{color:#ffd36f}
     .promo-price{font:900 26px 'Manrope',sans-serif;color:var(--gold);margin-bottom:18px;direction:ltr}
     .promo-copy .btn{position:relative}
 
@@ -327,7 +324,8 @@
     .product-photo,.detail-photo,.related-card img,.cart-line img{background:#7A2820}
     .product-photo{aspect-ratio:1/1}
     .product-photo img,.related-card img{object-position:center}
-    .hero-stamp strong{color:#FFC800}
+    .hero-media{background:#2b211b}
+    .hero-media img{filter:none;object-position:center}
     .menu-section{background:#FAE3DC}
     .product-page{background:linear-gradient(180deg,#fff8f2 0%,#FAE3DC 100%)}
 
@@ -439,8 +437,6 @@
       <div class="container hero-grid">
         <div class="hero-media">
           <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1500&amp;q=88" alt="بيتزا طازجة بجبنة ذائبة وتغطية غنية" fetchpriority="high">
-          <span class="hero-index">BUN &amp; SLICE · PIZZA &amp; BURGERS</span>
-          <div class="hero-stamp"><strong>MADE FOR THE MOMENT.</strong><span>بيتزا وبرجر.. على أصولهم</span></div>
         </div>
         <div class="hero-copy">
           <span class="eyebrow">BURGERS · PIZZA · MORE</span>
@@ -509,8 +505,7 @@
             <button class="btn" type="button" id="promoAdd">أضف العرض للسلة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
           <div class="promo-media">
-            <img src="https://images.unsplash.com/photo-1578301807752-33631801f8aa?auto=format&amp;fit=crop&amp;w=850&amp;q=88" alt="بيتزا بيبروني" loading="lazy">
-            <img src="https://images.pexels.com/photos/7813577/pexels-photo-7813577.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=850" alt="بيتزا مشكلة" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1578301807752-33631801f8aa?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="بيتزا كبيرة طازجة ضمن عرض البيتزا" loading="lazy">
           </div>
         </div>
       </div>
@@ -610,7 +605,7 @@
       chickenCrispy: "https://images.pexels.com/photos/34395938/pexels-photo-34395938/free-photo-of-crispy-french-fries-and-chicken-burger-on-wooden-board.jpeg?auto=compress&cs=tinysrgb&w=1200",
       pepperoniPizza: "https://images.unsplash.com/photo-1578301807752-33631801f8aa?auto=format&fit=crop&w=1000&q=86",
       ranchPizza: "https://images.pexels.com/photos/33592992/pexels-photo-33592992.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      mixPizza: "https://images.pexels.com/photos/7813577/pexels-photo-7813577.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      mixPizza: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=1200&q=90",
       margheritaPizza: "https://images.unsplash.com/photo-1772494047889-4a7beb5dbad0?auto=format&fit=crop&w=1000&q=86",
       colaBottle: "https://images.pexels.com/photos/988953/pexels-photo-988953.jpeg?auto=compress&cs=tinysrgb&w=1000",
       colaCan: "https://images.pexels.com/photos/12124828/pexels-photo-12124828.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -627,7 +622,7 @@
       {id:4,category:"burgers",name:"تشيكن كريسبي",desc:"صدور دجاج مقرمشة، خس، مايونيز وجبنة.",details:"صدور دجاج مقرمشة داخل خبز البرجر، مع الخس والمايونيز والجبنة — اختيار مختلف لمحبي الدجاج.",price:120,oldPrice:150,image:IMAGES.chickenCrispy,english:"CRISPY CHICKEN BURGER"},
       {id:5,category:"pizzas",name:"بيتزا بيبروني",desc:"بيبروني، موتزاريلا وصوص طماطم إيطالي.",details:"بيتزا بصوص الطماطم الإيطالي، وطبقة موتزاريلا مع شرائح البيبروني بطعمها المعروف.",price:180,oldPrice:275,image:IMAGES.pepperoniPizza,tag:"مفضلة",english:"PEPPERONI PIZZA"},
       {id:6,category:"pizzas",name:"بيتزا دجاج رانش",desc:"دجاج، صوص رانش، موتزاريلا وزيتون.",details:"بيتزا بصوص الرانش والدجاج مع طبقة موتزاريلا ولمسة من الزيتون.",price:185,oldPrice:215,image:IMAGES.ranchPizza,english:"CHICKEN RANCH PIZZA"},
-      {id:7,category:"pizzas",name:"بيتزا ميكس باشا",desc:"تشكيلة من اللحوم والخضروات مع الموتزاريلا.",details:"بيتزا بتشكيلة من اللحوم والخضروات مع طبقة من جبنة الموتزاريلا.",price:160,oldPrice:225,image:IMAGES.mixPizza,english:"BASHA MIX PIZZA"},
+      {id:7,category:"pizzas",name:"بيتزا ميكس",desc:"مزيج من اللحوم والخضروات مع جبنة الموتزاريلا.",details:"بيتزا بتشكيلة من اللحوم والخضروات، مغطاة بجبنة الموتزاريلا.",price:160,oldPrice:225,image:IMAGES.mixPizza,english:"MIX PIZZA"},
       {id:8,category:"pizzas",name:"بيتزا مارجريتا",desc:"صوص طماطم، موتزاريلا وريحان.",details:"صوص الطماطم مع جبنة الموتزاريلا والريحان في وصفة المارجريتا الكلاسيكية.",price:130,oldPrice:160,image:IMAGES.margheritaPizza,english:"MARGHERITA PIZZA"},
       {id:9,category:"pizzas",name:"عرض 3 بيتزا كبيرة",desc:"ثلاث بيتزا كبيرة بسعر عرض واحد.",details:"ثلاث بيتزا كبيرة ضمن عرض واحد. تُحدد الأنواع المتاحة عند تأكيد الطلب مع المطعم.",price:690,oldPrice:825,image:IMAGES.pizzaOffer,tag:"عرض خاص",english:"TRIPLE PIZZA DEAL"},
       {id:10,category:"drinks",name:"بيبسي 1 لتر",desc:"زجاجة بيبسي بحجم 1 لتر.",details:"زجاجة بيبسي بحجم لتر واحد، مناسبة للمشاركة مع الوجبات.",price:30,oldPrice:34,image:IMAGES.colaBottle,english:"PEPSI 1L"},
