@@ -402,7 +402,7 @@
       .related-card-body{padding:10px}
     }
 
-  </style>
+  \n    /* Category card contrast and navigation polish */\n    .category-content strong{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.55)}\n    .category-content small{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.65)}\n  </style>
 </head>
 <body>
   <div class="topline"></div>
@@ -607,11 +607,11 @@
       ranchPizza: "https://images.pexels.com/photos/33592992/pexels-photo-33592992.jpeg?auto=compress&cs=tinysrgb&w=1200",
       mixPizza: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=1200&q=90",
       margheritaPizza: "https://images.unsplash.com/photo-1772494047889-4a7beb5dbad0?auto=format&fit=crop&w=1000&q=86",
-      colaBottle: "https://clipart-library.com/2023/447-4471779_carbonated-max-fizzy-water-pepsi-logo-drinks-clipart-crush-cream-soda-pepsi.png",
+      colaBottle: "https://sawepecomcdn.blob.core.windows.net/ph-web-ordering/Pizza_Hut_HU/2026/refresh2/Drinks/2026_02_PH_webes_term%C3%A9kk%C3%A9pek_pepsi_1L_1000x1000.jpg",
       colaCan: "https://clipart-library.com/new_gallery/57-571826_pepsi-can-24-x-330ml-pepsi-cans.png",
       mirinda: "https://images.pexels.com/photos/11659577/pexels-photo-11659577.jpeg?auto=compress&cs=tinysrgb&w=1000",
       water: "https://thegridfoodmarket.com/cdn/shop/products/Water_8cd439b9-8e5b-4551-9b18-1eb4f712963c.jpg?v=1637819273",
-      colaGlass: "https://images.unsplash.com/photo-1773188243488-702914547143?auto=format&fit=crop&w=900&q=85",
+      colaGlass: "https://freshfoodfr.com/images/category/20240814023423.png",
       pizzaOffer: "https://images.unsplash.com/photo-1578301807752-33631801f8aa?auto=format&fit=crop&w=1100&q=88"
     };
 
@@ -797,7 +797,7 @@
       const product=event.target.closest("[data-product-open]");if(product){showProduct(product.dataset.productOpen);return}
       const qty=event.target.closest("[data-qty]");if(qty){changeQty(qty.dataset.id,Number(qty.dataset.qty));return}
       const open=event.target.closest("[data-open-cart]");if(open){openCart();return}
-      const category=event.target.closest("[data-category-link]");if(category){state.filter=category.dataset.categoryLink;document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===state.filter));renderProducts();return}
+      const category=event.target.closest("[data-category-link]");if(category){event.preventDefault();state.filter=category.dataset.categoryLink;document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===state.filter));renderProducts();requestAnimationFrame(()=>{const menu=$("#menu");const header=$(".header");const offset=(header?.getBoundingClientRect().height||82)+12;window.scrollTo({top:menu.getBoundingClientRect().top+window.scrollY-offset,behavior:"smooth"});});return}
       const anchor=event.target.closest('a[href^="#"]');if(anchor&&!$("#productView").hidden){const target=anchor.getAttribute("href").slice(1);const url=new URL(window.location.href);url.searchParams.delete("product");url.hash=target;history.pushState({page:"home"},"",url);showHome();requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({behavior:"smooth"}));}
     });
     document.addEventListener("keydown",event=>{
